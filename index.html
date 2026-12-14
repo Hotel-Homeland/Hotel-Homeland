@@ -165,6 +165,7 @@ footer{padding-bottom:0}
 /* Hotel Homeland: dark green header and footer */
 header.bar{background:var(--green);box-shadow:0 0 0 100vmax var(--green);clip-path:inset(0 -100vmax);margin-bottom:clamp(20px,3vw,40px)}
 header.bar .logo{color:var(--mint)}
+header.bar .logo svg,footer .logo svg{--roof:var(--mint)}
 footer{background:var(--green);color:var(--mint)}
 footer .logo{color:var(--mint)}
 .ticker{background:#00362d;color:var(--mint)}
@@ -186,22 +187,13 @@ footer .logo{color:var(--mint)}
     <symbol id="f-ru" viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#d52b1e"/><rect width="3" height="1.333" fill="#0039a6"/><rect width="3" height=".667" fill="#fff"/></symbol>
     <clipPath id="pc"><circle cx="100" cy="100" r="70"/></clipPath>
     <symbol id="jup" viewBox="0 0 200 200">
-      <g transform="rotate(-16 100 100)">
-        <path d="M2 100a98 26 0 0 1 196 0" fill="none" stroke="#1a2b4c" stroke-width="8" stroke-linecap="round"/><path class="ring" d="M2 100a98 26 0 0 1 196 0" fill="none" stroke="#8acbc1" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g clip-path="url(#pc)">
-        <rect width="200" height="200" fill="#e2f1ee"/>
-        <rect y="38" width="200" height="16" fill="#004c3f"/>
-        <rect y="60" width="200" height="10" fill="#8acbc1"/>
-        <rect y="76" width="200" height="48" fill="#86c9e8"/>
-        <rect y="130" width="200" height="10" fill="#8acbc1"/>
-        <rect y="146" width="200" height="16" fill="#004c3f"/>
-      </g>
-      <circle cx="100" cy="93.5" r="11" fill="#1a2b4c"/>
-      <path d="M94 99.5h12l3.5 18h-19z" fill="#1a2b4c"/>
-      <g transform="rotate(-16 100 100)">
-        <path d="M2 100a98 26 0 0 0 196 0" fill="none" stroke="#1a2b4c" stroke-width="8" stroke-linecap="round"/><path class="ring" d="M2 100a98 26 0 0 0 196 0" fill="none" stroke="#8acbc1" stroke-width="3" stroke-linecap="round"/>
-      </g>
+      <rect x="132" y="34" width="20" height="40" fill="#1a2b4c"/>
+      <rect x="44" y="92" width="112" height="80" fill="#86c9e8"/>
+      <rect x="44" y="140" width="112" height="10" fill="#8acbc1"/>
+      <path d="M100 26L176 96H24Z" style="fill:var(--roof,#004c3f);stroke:var(--roof,#004c3f)" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="62" y="108" width="26" height="24" rx="3" fill="#e2f1ee"/>
+      <path d="M112 172v-46a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v46z" fill="#1a2b4c"/>
+      <rect x="30" y="170" width="140" height="8" rx="4" style="fill:var(--roof,#004c3f)"/>
     </symbol>
   </defs>
 </svg>
@@ -578,7 +570,7 @@ hu:["Segélyhívó szám","Rendőrség · Mentők · Tűzoltóság","Csak vészh
 es:["Número de emergencia","Policía · Ambulancia · Bomberos","Llame solo en caso de emergencia, cuando la vida, la salud o los bienes estén en peligro – p. ej. incendio, accidente, violencia. La llamada es gratuita. Diga qué ha pasado y dé la dirección: Homeland 400, Honselersdijk.","Policía – asuntos no urgentes:"],
 lt:["Skubios pagalbos numeris","Policija · Greitoji pagalba · Ugniagesiai","Skambinkite tik nelaimės atveju, kai gresia pavojus gyvybei, sveikatai ar turtui – pvz., gaisras, nelaimingas atsitikimas, smurtas. Skambutis nemokamas. Pasakykite, kas atsitiko, ir nurodykite adresą: Homeland 400, Honselersdijk.","Policija – neskubūs reikalai:"],
 ru:["Экстренный номер","Полиция · Скорая помощь · Пожарная служба","Звоните только в экстренных случаях, когда под угрозой жизнь, здоровье или имущество – напр. пожар, несчастный случай, насилие. Звонок бесплатный. Скажите, что случилось, и назовите адрес: Homeland 400, Honselersdijk.","Полиция – несрочные вопросы:"]};
-const NUM={rec:"+31 6 22 61 54 14",addr:["Jupiter 400","Honselersdijk 2675 LX"],zpot:"+31 85 487 5925",nl:"+31 85 040 6067"};
+const NUM={rec:"+31 6 44 33 03 02",addr:["Honderdland 1010","Maasdijk 2676 LV"],zpot:"+31 85 487 5925",nl:"+31 85 040 6067"};
 const RECD={pl:"Jesteśmy dostępni 24/7. Jeśli nie ma nas przy biurku, zadzwoń, proszę, na powyższy numer.",
 uk:"Ми доступні 24/7. Якщо нас немає на рецепції, будь ласка, зателефонуй за номером вище.",
 ro:"Suntem disponibili 24/7. Dacă nu suntem la birou, te rugăm să suni la numărul de mai sus.",
@@ -590,7 +582,7 @@ ru:"Мы доступны 24/7. Если нас нет на месте, пожа
 const telLink=n=>n.replace(/\D/g,'').length>=11?`<a class="cv" href="tel:+${n.replace(/\D/g,'')}">${n}</a>`:`<span class="cv">${n}</span>`;
 const infoHTML=c=>{const t=INFO[c],e=SOS[c];return `<div class="cards">
 <div class="card"><span class="cl">${t[0]}</span>${telLink(NUM.rec)}<span class="cn">${RECD[c]}</span></div>
-<div class="card"><span class="cl">${t[1]}</span><span class="cv addr">${NUM.addr[0]}<br>${NUM.addr[1]}</span><a class="copy" href="https://www.google.com/maps/search/?api=1&amp;query=Jupiter+400%2C+2675+LX+Honselersdijk" target="_blank" rel="noopener">${t[6]}</a></div>
+<div class="card"><span class="cl">${t[1]}</span><span class="cv addr">${NUM.addr[0]}<br>${NUM.addr[1]}</span><a class="copy" href="https://www.google.com/maps/search/?api=1&amp;query=Honderdland+1010%2C+2676+LV+Maasdijk" target="_blank" rel="noopener">${t[6]}</a></div>
 <div class="card alert"><span class="cl">${t[2]}</span>${telLink(NUM.zpot)}<span class="cn">${t[3]}</span></div>
 <div class="card alert"><span class="cl">${t[4]}</span>${telLink(NUM.nl)}<span class="cn">${t[5]}</span></div>
 <div class="card sos"><div class="sosh"><a class="sosn" href="tel:112">112</a><div><span class="cl">${e[0]}</span><span class="sosw">${e[1]}</span></div></div><p class="cn">${e[2]}</p><span class="cn">${e[3]} <a href="tel:+319008844" style="white-space:nowrap;font-weight:700;color:inherit">0900-8844</a></span></div>
@@ -613,7 +605,7 @@ hu:["Ha kerékpárra van szükséged a munkába járáshoz, keresd Andrzejt:","H
 es:["Si necesitas una bicicleta para ir al trabajo, contacta con Andrzej:","Si te piden que vayas al punto de recogida de bicicletas, sigue estas indicaciones:","Contacto solo por mensaje de WhatsApp."],
 lt:["Jei tau reikia dviračio važiuoti į darbą, susisiek su Andžejumi:","Jei tavęs paprašys nueiti į dviračių atsiėmimo vietą, eik pagal šią instrukciją:","Susisiekti tik WhatsApp žinute."],
 ru:["Если тебе нужен велосипед, чтобы ездить на работу, свяжись с Анджеем:","Если тебя попросят подойти к месту выдачи велосипедов, иди по этой инструкции:","Связь только через сообщение в WhatsApp."]};
-const bikeHTML=c=>`<p class="bt">${BIKE[c][0]}</p><div class="cards"><div class="card"><span class="cl">Andrzej · WhatsApp</span><a class="cv" href="https://wa.me/31619948148" target="_blank" rel="noopener">+31 6 19948148</a><span class="cn">${BIKE[c][2]}</span></div></div><p class="bt">${BIKE[c][1]}</p><video class="vid" style="aspect-ratio:4/3" controls playsinline preload="metadata" src="video/rower-${c}.mp4#t=0.5"></video>`;
+const bikeHTML=c=>`<p class="bt">${BIKE[c][0]}</p><div class="cards"><div class="card"><span class="cl">Andrzej · WhatsApp</span><a class="cv" href="https://wa.me/31619948148" target="_blank" rel="noopener">+31 6 19948148</a><span class="cn">${BIKE[c][2]}</span></div></div>`;
 const soon=t=>`<div class="ph"><div class="ln" style="width:70%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:55%"></div><p>${t}</p></div>`;
 function render(c){
   const d=L[c];
@@ -629,7 +621,6 @@ function render(c){
   items=[
     ['zakwaterowanie',d.s[3],infoHTML(c),'c-navy'],
     ['hotel',d.s[1],hotHTML(HOT[c]),'c-mint'],
-    ['salka',d.s[2],recHTML(REC[c]),'c-lav'],
     ['pralnia',d.s[0],`<ol class="rules">${d.laundry.map(r=>`<li><span>${r}</span></li>`).join('')}</ol>`,'c-blue'],
     ['platnosc',PAY[c],vid,'c-green'],
     ['rower',EXTRA[c][0],bikeHTML(c),'c-pink'],
