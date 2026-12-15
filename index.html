@@ -163,7 +163,8 @@ footer{padding-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Hotel Homeland: dark green header and footer */
-header.bar{background:var(--green);box-shadow:0 0 0 100vmax var(--green);clip-path:inset(0 -100vmax);margin-bottom:clamp(20px,3vw,40px)}
+header.bar{position:relative;z-index:30;margin-bottom:clamp(20px,3vw,40px)}
+header.bar::before{content:"";position:absolute;inset:0 -100vmax;background:var(--green);z-index:-1}
 header.bar .logo{color:var(--mint)}
 header.bar .logo svg,footer .logo svg{--roof:var(--mint)}
 footer{background:var(--green);color:var(--mint)}
